@@ -30,7 +30,7 @@ set $console qubes-i3-sensible-terminal console
 
 # start dmenu (a program launcher)
 # j4-dmenu-desktop is not upstreamed but it is much faster.
-set $dmenu_common_args --dmenu="dmenu -l 25 -i -nb \#d2d2d2 -nf \#333333 -sb \#63a0ff -sf \#f5f5f5"
+set $dmenu_common_args --dmenu="LANG=C dmenu -l 25 -i -nb \#d2d2d2 -nf \#333333 -sb \#63a0ff -sf \#f5f5f5"
 #set $dmenu i3-dmenu-desktop
 set $dmenu j4-dmenu-desktop
 set $dmenu_extra_args --no-generic --term=qubes-i3-sensible-terminal
@@ -133,7 +133,7 @@ bindcode $mod+Shift+36 exec $console
 bindcode $mod+Shift+24 kill
 
 # start dmenu (a program launcher)
-bindcode $mod+40 exec --no-startup-id LANG=C $dmenu $dmenu_common_args $dmenu_extra_args
+bindcode $mod+40 exec --no-startup-id $dmenu $dmenu_common_args $dmenu_extra_args
 
 # add a key for standard qubes menu too
 bindcode $mod+Shift+40 exec --no-startup-id qubes-app-menu
